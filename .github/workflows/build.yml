@@ -1,0 +1,44 @@
+name: Build SAMP Mobile
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ GTA-2.10 ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install NDK 26.2.11394342
+        run: sdkmanager --install "ndk;26.2.11394342" "cmake;3.22.1"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build Debug APK and .so libraries
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: samp-mobile-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload Compiled .so Libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: samp-compiled-so-libs
+          path: app/build/intermediates/merged_native_libs/debug/out/lib/
