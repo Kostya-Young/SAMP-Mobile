@@ -24,10 +24,12 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;26.2.11394342" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Clean old launcher files and keep util
+      - name: Clean old launcher files and unused imports
         run: |
           find app/src/main/java/com/samp/mobile/launcher -mindepth 1 -maxdepth 1 ! -name 'MainActivity.java' ! -name 'util' -exec rm -rf {} +
           rm -f app/src/main/java/com/samp/mobile/launcher/util/FirebaseMessageReceiver.java
+          sed -i '/com\.samp\.mobile\.launcher\.config/d' app/src/main/java/com/samp/mobile/launcher/util/Util.java
+          sed -i '/com\.samp\.mobile\.launcher\.fragments/d' app/src/main/java/com/samp/mobile/launcher/util/Util.java
           find app/src/main/java -name "*.java" -exec sed -i '/com\.joom\.paranoid/d' {} +
           find app/src/main/java -name "*.java" -exec sed -i '/@Obfuscate/d' {} +
           find app/src/main/java -name "*.java" -exec sed -i '/FirebaseCrashlytics/d' {} +
