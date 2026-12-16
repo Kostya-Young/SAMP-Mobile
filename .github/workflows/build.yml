@@ -1,4 +1,4 @@
-name: Build SAMP Mobile
+name: Build Lux Mobile
 
 on:
   workflow_dispatch:
@@ -24,20 +24,21 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;26.2.11394342" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Clean old launcher files and Firebase/Obfuscate calls
+        run: |
+          find app/src/main/java/com/samp/mobile/launcher -mindepth 1 ! -name 'MainActivity.java' -exec rm -rf {} +
+          find app/src/main/java -name "*.java" -exec sed -i '/com\.joom\.paranoid/d' {} +
+          find app/src/main/java -name "*.java" -exec sed -i '/@Obfuscate/d' {} +
+          find app/src/main/java -name "*.java" -exec sed -i '/FirebaseCrashlytics/d' {} +
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build Debug APK and .so libraries
+      - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Upload APK
+      - name: Upload Lux Mobile APK
         uses: actions/upload-artifact@v4
         with:
-          name: samp-mobile-debug-apk
+          name: lux-mobile-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-
-      - name: Upload Compiled .so Libraries
-        uses: actions/upload-artifact@v4
-        with:
-          name: samp-compiled-so-libs
-          path: app/build/intermediates/merged_native_libs/debug/out/lib/
