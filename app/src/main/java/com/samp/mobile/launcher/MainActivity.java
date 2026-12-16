@@ -260,8 +260,8 @@ public class MainActivity extends AppCompatActivity {
                     "Font = arial.ttf\n" +
                     "FontSize = 30.0\n" +
                     "FontOutline = 2\n" +
-                "VoiceChatEnable = true\n" +
-"FPSLimit = 60\n";
+                    "VoiceChatEnable = true\n" +
+                    "FPSLimit = 60\n";
 try (FileWriter writer = new FileWriter(iniFile, false)) {
 writer.write(content);
 }
