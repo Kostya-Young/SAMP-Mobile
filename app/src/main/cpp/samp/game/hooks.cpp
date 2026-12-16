@@ -1848,9 +1848,9 @@ void InstallSpecialHooks()
 {
     InjectHooks();
 
-    InstallUrezHooks();
+    //InstallUrezHooks();
 
-	//InstallCRHooks(); //call this when using the CRMP cache
+	InstallCRHooks(); //call this when using the CRMP cache
 
     CHook::Redirect("_ZN5CGame20InitialiseRenderWareEv", &CGame::InitialiseRenderWare);
     CHook::InstallPLT(g_libGTASA + (VER_x32 ? 0x6785FC : 0x84EC20), &StartGameScreen__OnNewGameCheck_hook, &StartGameScreen__OnNewGameCheck);
