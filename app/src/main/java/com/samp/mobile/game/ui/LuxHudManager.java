@@ -6,7 +6,6 @@ import android.view.Choreographer;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
 
@@ -42,21 +41,17 @@ public class LuxHudManager {
         ImageButton btnInventory = hudLayout.findViewById(R.id.btnHudInventory);
         ImageButton btnMic = hudLayout.findViewById(R.id.btnHudMic);
 
-        // Нажатие на круглый радар открывает Карту (где будет кнопка Настроек)
-        radarClickZone.setOnClickListener(v ->
-                Toast.makeText(activity, "Карта мира и Настройки (скоро на следующем шаге)", Toast.LENGTH_SHORT).show()
-        );
+        radarClickZone.setOnClickListener(v -> {
+            // Здесь откроется окно Карты и Настроек на следующем шаге
+        });
 
-        // Кнопка Инвентаря
-        btnInventory.setOnClickListener(v ->
-                Toast.makeText(activity, "Инвентарь (скоро на следующем шаге)", Toast.LENGTH_SHORT).show()
-        );
+        btnInventory.setOnClickListener(v -> {
+            // Здесь откроется Инвентарь на следующем шаге
+        });
 
-        // Переключение микрофона
         btnMic.setOnClickListener(v -> {
             micEnabled = !micEnabled;
             btnMic.setColorFilter(micEnabled ? Color.parseColor("#4CAF50") : Color.WHITE);
-            Toast.makeText(activity, micEnabled ? "Микрофон включён" : "Микрофон выключен", Toast.LENGTH_SHORT).show();
         });
 
         startFpsCounter();
