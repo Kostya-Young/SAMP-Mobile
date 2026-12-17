@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:visibility="gone">
 
-    <!-- 1. Невидимая зона нажатия по круглому радару в левом верхнем углу (открывает Карту и Настройки) -->
+    <!-- 1. Кликабельная зона поверх круглого радара в левом верхнем углу (открывает Карту и Настройки) -->
     <View
         android:id="@+id/radarClickZone"
         android:layout_width="115dp"
@@ -17,43 +17,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- 2. Круглые кнопки на фоне твоей картинки btn_hud_bg справа от радара (Инвентарь и Микрофон) -->
-    <LinearLayout
-        android:id="@+id/radarSideButtons"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="18dp"
-        android:orientation="vertical"
-        app:layout_constraintStart_toEndOf="@id/radarClickZone"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <ImageButton
-            android:id="@+id/btnHudInventory"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:background="@drawable/btn_hud_bg"
-            android:padding="10dp"
-            android:scaleType="centerInside"
-            android:src="@android:drawable/ic_menu_agenda"
-            app:tint="#FFB800" />
-
-        <ImageButton
-            android:id="@+id/btnHudMic"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/btn_hud_bg"
-            android:padding="10dp"
-            android:scaleType="centerInside"
-            android:src="@android:drawable/ic_btn_speak_now"
-            app:tint="#FFFFFF" />
-    </LinearLayout>
-
-    <!-- 3. Твоя плашка живого баланса денег под радаром (hud_money_bg) -->
+    <!-- 2. Твоя плашка живого баланса денег под радаром (hud_money_bg) -->
     <FrameLayout
         android:id="@+id/moneyPlate"
-        android:layout_width="165dp"
+        android:layout_width="175dp"
         android:layout_height="38dp"
         android:layout_marginStart="14dp"
         android:layout_marginTop="8dp"
@@ -96,6 +63,38 @@
         </LinearLayout>
     </FrameLayout>
 
+    <!-- 3. Кнопки Инвентарь и Микрофон: выровнены по правому краю плашки денег, чуть ниже неё -->
+    <LinearLayout
+        android:id="@+id/hudActionButtons"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="@id/moneyPlate"
+        app:layout_constraintTop_toBottomOf="@id/moneyPlate">
+
+        <ImageButton
+            android:id="@+id/btnHudInventory"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/btn_hud_bg"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@android:drawable/ic_menu_agenda"
+            app:tint="#FFB800" />
+
+        <ImageButton
+            android:id="@+id/btnHudMic"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/btn_hud_bg"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@android:drawable/ic_btn_speak_now"
+            app:tint="#FFFFFF" />
+    </LinearLayout>
+
     <!-- 4. Правый верхний угол: чистый счётчик FPS в реальном времени -->
     <TextView
         android:id="@+id/tvHudFps"
@@ -109,12 +108,12 @@
         android:shadowRadius="3"
         android:text="FPS: 60"
         android:textColor="#FFB800"
-        android:textSize="13sp"
+        android:textSize="14sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- 5. Левый нижний угол: твоя плашка/логотип (hud_logo_plate) + Ник и ID игрока -->
+    <!-- 5. Левый нижний угол: твоя плашка-логотип Lux Mobile + Ник и ID игрока -->
     <LinearLayout
         android:id="@+id/bottomLeftLogoPanel"
         android:layout_width="wrap_content"
@@ -128,42 +127,24 @@
 
         <ImageView
             android:id="@+id/ivHudLogo"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:scaleType="fitCenter"
+            android:layout_width="95dp"
+            android:layout_height="34dp"
+            android:scaleType="fitStart"
             android:src="@drawable/hud_logo_plate" />
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvHudPlayerInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:shadowColor="#000000"
-                android:shadowDx="1"
-                android:shadowDy="1"
-                android:shadowRadius="2"
-                android:text="LUX MOBILE"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvHudPlayerInfo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:shadowColor="#000000"
-                android:shadowDx="1"
-                android:shadowDy="1"
-                android:shadowRadius="2"
-                android:text="ID: 0 • Player"
-                android:textColor="#FFB800"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+            android:shadowColor="#000000"
+            android:shadowDx="1"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:text="ID: 0 • Player"
+            android:textColor="#FFB800"
+            android:textSize="12sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
