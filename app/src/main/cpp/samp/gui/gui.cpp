@@ -94,10 +94,13 @@ bool UI::initialize()
 
 	// mem
 	Label* d_label1;
-
-	d_label1 = new Label(cryptor::create("SA:MP Mobile 2.10 x64").decrypt(), ImColor(1.0f, 1.0f, 1.0f), true, UISettings::fontSize() / 3);
-	this->addChild(d_label1);
-	d_label1->setPosition(ImVec2(3.0, 3.0));
+#if VER_x32
+d_label1 = new Label("Lux Mobile 1.0 x32", ImColor(1.0f, 1.0f, 1.0f, 0.75f), true, UISettings::fontSize() / 3);
+#else
+d_label1 = new Label("Lux Mobile 1.0 x64", ImColor(1.0f, 1.0f, 1.0f, 0.75f), true, UISettings::fontSize() / 3);
+#endif
+this->addChild(d_label1);
+d_label1->setPosition(ImVec2(display_size.x - pUI->ScaleX(230.0f), display_size.y - pUI->ScaleY(38.0f)));
 
 
     // ==== version ==== //
