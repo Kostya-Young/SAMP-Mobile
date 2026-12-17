@@ -56,10 +56,7 @@ void UpdateLuxHudNative()
 {
 	if (!bGameInited || !pGame || !javaVM) return;
 
-	int currentMoney = 0;
-	if (pGame->FindPlayerPed()) {
-		currentMoney = pGame->GetLocalMoney();
-	}
+	int currentMoney = *(int32_t*)(g_libGTASA + (VER_x32 ? 0x0081C0A8 : 0xA01C28));
 
 	int currentId = 0;
 	if (pNetGame && pNetGame->GetPlayerPool()) {
