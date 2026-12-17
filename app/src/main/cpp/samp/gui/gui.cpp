@@ -100,7 +100,7 @@ d_label1 = new Label("Lux Mobile 1.0 x32", ImColor(1.0f, 1.0f, 1.0f, 0.75f), tru
 d_label1 = new Label("Lux Mobile 1.0 x64", ImColor(1.0f, 1.0f, 1.0f, 0.75f), true, UISettings::fontSize() / 3);
 #endif
 this->addChild(d_label1);
-d_label1->setPosition(ImVec2(display_size.x - pUI->ScaleX(230.0f), display_size.y - pUI->ScaleY(38.0f)));
+d_label1->setPosition(ImVec2(size().x - pUI->ScaleX(230.0f), size().y - pUI->ScaleY(38.0f)));
 
 
     // ==== version ==== //
