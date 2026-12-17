@@ -56,14 +56,26 @@ void UpdateLuxHudNative()
 {
 	if (!bGameInited || !pGame || !javaVM) return;
 
-	int currentMoney = *(int32_t*)(g_libGTASA + (VER_x32 ? 0x0081C0A8 : 0xA01C28));
-
-	int currentId = 0;
-	if (pNetGame && pNetGame->GetPlayerPool()) {
-		currentId = pNetGame->GetPlayerPool()->GetLocalPlayerID();
+	if (pUI && pUI->voicebutton()) {
+		pUI->voicebutton()->setVisible(false);
 	}
 
+	int currentMoney = 0;
+	if (pGame->FindPlayerPed()) {
+		// Читаем актуальные деньги игрока из памяти GTA SA (x32 и x64)
+		uintptr_t playerInfo = g_libGTASA + (VER_x32 ? 0x0081C028 : 0xA01BA8);
+		currentMoney = *(int32_t*)(playerInfo + (VER_x32 ? 0xB8 : 0xF8));
+	}
+
+	int currentId = 0;
 	std::string currentNick = pSettings ? pSettings->Get().szNickName : "Player";
+	if (pNetGame && pNetGame->GetPlayerPool()) {
+		currentId = pNetGame->GetPlayerPool()->GetLocalPlayerID();
+		const char* netNick = pNetGame->GetPlayerPool()->GetLocalPlayerName();
+		if (netNick && strlen(netNick) > 0) {
+			currentNick = netNick;
+		}
+	}
 
 	if (currentMoney == g_iLastHudMoney && currentId == g_iLastHudPlayerId && currentNick == g_sLastHudNick) {
 		return;
