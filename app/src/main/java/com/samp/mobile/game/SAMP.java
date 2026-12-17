@@ -34,6 +34,11 @@ public class SAMP extends GTASA implements CustomKeyboard.InputListener, HeightP
     public LuxHudManager getLuxHud() {
         return mLuxHud;
     }
+    public static void onNativeHudUpdate(int money, int playerId, String nickname) {
+        if (instance != null && instance.mLuxHud != null) {
+            instance.mLuxHud.updateFromNative(money, playerId, nickname);
+        }
+    }
 
     private void showTab() { }
     private void hideTab() { }
